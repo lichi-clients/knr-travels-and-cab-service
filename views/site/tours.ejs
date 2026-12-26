@@ -1,0 +1,15 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/page-hero', { heading: 'Tour Packages', kicker: 'Trips starting from Srisailam', lead: 'Local Srisailam darshan loops, temple circuit trips across Kurnool and Nandyal, Tirupati pilgrimage packages and Hyderabad drops. All distances and durations are approximate.' }) %>
+<section class="section">
+  <div class="container">
+    <% if (tours.length) { %><div class="tgrid"><% tours.forEach(t => { %><%- include('../partials/tour-card', { t }) %><% }) %></div>
+    <% } else { %><p class="empty">Tour packages are coming soon. Call or WhatsApp us to plan your trip.</p><% } %>
+    <div class="custom-trip reveal">
+      <span class="ci"><%- icon('route') %></span>
+      <div><h3>Want a custom itinerary?</h3><p>Share the temples or cities you want to visit from Srisailam and your group size — we will plan the route and share a clear fare.</p></div>
+      <a href="/book?trip=Tour%20package#form" class="btn btn-forest">Plan a custom trip</a>
+    </div>
+  </div>
+</section>
+<%- include('../partials/footer') %>

@@ -1,0 +1,22 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/page-hero', { heading: 'Our Fleet', kicker: 'Sedan · SUV · Tempo Traveller', lead: 'Choose a cab category based on your group size and luggage. Call or WhatsApp us to check availability for your travel dates.' }) %>
+<section class="section">
+  <div class="container">
+    <% if (types.length > 1) { %>
+    <div class="filters" role="toolbar" aria-label="Filter vehicle categories">
+      <button class="fchip<%= !current ? ' on' : '' %>" data-filter="">All categories</button>
+      <% types.forEach(t => { %><button class="fchip<%= current === t ? ' on' : '' %>" data-filter="<%= t %>"><%= t %></button><% }) %>
+    </div>
+    <% } %>
+    <div class="vgrid" data-filter-list>
+      <% vehicles.forEach(v => { %><div data-cat="<%= v.type %>" class="fwrap"><%- include('../partials/vehicle-card', { v }) %></div><% }) %>
+    </div>
+    <div class="custom-trip reveal">
+      <span class="ci"><%- icon('phone') %></span>
+      <div><h3>Call to check availability</h3><p>Share your travel dates, pickup point and number of passengers — we will confirm the right vehicle and fare.</p></div>
+      <a href="<%= wa('Hi ' + s.business_name + ', I would like to check vehicle availability and fare.') %>" target="_blank" rel="noopener" class="btn btn-wa"><%- icon('whatsapp') %> WhatsApp us</a>
+    </div>
+  </div>
+</section>
+<%- include('../partials/footer') %>

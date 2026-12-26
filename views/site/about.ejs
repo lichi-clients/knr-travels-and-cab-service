@@ -1,0 +1,53 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/page-hero', { heading: 'About Us', kicker: s.slogan, lead: s.about_title }) %>
+<section class="section">
+  <div class="container split">
+    <div class="reveal">
+      <div class="kicker">Who we are</div>
+      <h2>Cab &amp; tour service in Srisailam Project</h2>
+      <div class="prose"><% lines(s.about_text).forEach(p => { %><p><%= p %></p><% }) %></div>
+      <div class="facts compact">
+        <div><%- icon('pin') %><small>Location</small><b>Near Bus Stand, Srisailam Project</b></div>
+        <div><%- icon('compass') %><small>Focus</small><b>Sightseeing &amp; outstation cabs</b></div>
+        <% if (s.google_rating) { %><div><%- icon('star') %><small>Rating</small><b><%= s.google_rating %> ★</b></div><% } %>
+      </div>
+    </div>
+    <div class="about-card reveal">
+      <% const aboutPhoto = gallery && gallery[0]; %>
+      <% if (aboutPhoto) { %>
+        <div class="about-card-art portrait"><img src="<%= aboutPhoto.image %>" alt="<%= aboutPhoto.caption || s.business_name %>" loading="lazy"></div>
+      <% } else if (s.hero_image) { %>
+        <div class="about-card-art"><img src="<%= s.hero_image %>" alt="<%= isGen(s.hero_image) ? 'Representative image: forest ghat road in the Nallamala hills' : s.business_name %>" loading="lazy"></div>
+      <% } %>
+      <div class="about-card-meta">
+        <div><small>Phone &amp; WhatsApp</small><b><%= s.phone %></b></div>
+        <div><small>PIN Code</small><b>518101 · Andhra Pradesh</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section sky">
+  <div class="container">
+    <div class="section-head center"><div><div class="kicker">What we help with</div><h2>Travel support for every visit</h2></div></div>
+    <div class="why-grid">
+      <div><span class="wi"><%- icon('temple') %></span><b>Local darshan loops</b><small>Convenient cab pickups from lodges, choultries and the Bus Stand for Srisailam sightseeing.</small></div>
+      <div><span class="wi"><%- icon('road') %></span><b>Temple circuit trips</b><small>Day and multi-day outstation trips to Mahanandi, Ahobilam, Yaganti, Mantralayam and Tirupati.</small></div>
+      <div><span class="wi"><%- icon('plane') %></span><b>Station &amp; airport drops</b><small>Direct transfers to Hyderabad Airport, Hyderabad city and Markapur Road railway station.</small></div>
+      <div><span class="wi"><%- icon('clock') %></span><b>Ghat timing guidance</b><small>Clear guidance on planning around Nallamala forest road night restrictions.</small></div>
+    </div>
+  </div>
+</section>
+<% if (reviews.length) { %>
+<section class="section"><div class="container">
+  <div class="section-head"><div><div class="kicker">Reviews</div><h2>In our travellers' words</h2></div></div>
+  <%- include('../partials/reviews', { list: reviews }) %>
+</div></section>
+<% } %>
+<section class="cta-band">
+  <div class="container cta-inner">
+    <div><h2>Planning a visit to Srisailam?</h2><p>Find us near the Bus Stand in Srisailam Project, or call and WhatsApp to plan your cab.</p></div>
+    <div class="actions"><a href="/book#form" class="btn btn-forest">Book a cab</a><a href="<%= mapsUrl %>" target="_blank" rel="noopener" class="btn btn-white"><%- icon('pin') %> Get directions</a></div>
+  </div>
+</section>
+<%- include('../partials/footer') %>

@@ -1,0 +1,18 @@
+<article class="vcard reveal">
+  <% if (v.image) { %>
+  <a href="/fleet/<%= v.slug %>" class="vimg<%= !isGen(v.image) ? ' real-fit' : '' %>"><img src="<%= v.image %>" alt="<%= v.name %><%= isGen(v.image) ? ' — representative image' : '' %>" loading="lazy"><% if (v.type) { %><span class="chip-on"><%= v.type %><%= isGen(v.image) ? ' · Representative image' : '' %></span><% } else if (isGen(v.image)) { %><span class="chip-on">Representative image</span><% } %></a>
+  <% } %>
+  <div class="vbody">
+    <h3><a href="/fleet/<%= v.slug %>"><%= v.name %></a></h3>
+    <% if (v.seats || v.ac) { %>
+    <div class="specs"><% if (v.seats) { %><span><%- icon('seat') %> <%= v.seats %></span><% } %><% if (v.ac) { %><span><%- icon('snow') %> <%= v.ac %></span><% } %></div>
+    <% } else { %>
+    <div class="specs"><span><%- icon('phone') %> Call to check availability</span></div>
+    <% } %>
+    <% if (v.ideal_for) { %><p class="ideal"><%= v.ideal_for %></p><% } %>
+    <div class="vfoot">
+      <div class="rate"><b><%= v.rate_km || 'Call for fare' %></b><% if (v.rate_day) { %><small><%= v.rate_day %></small><% } %></div>
+      <a href="/book?vehicle=<%= v.slug %>#form" class="btn btn-sm btn-forest">Book / Enquire</a>
+    </div>
+  </div>
+</article>

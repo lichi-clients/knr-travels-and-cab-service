@@ -1,0 +1,24 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/page-hero', { heading: 'Photo Credits', kicker: 'Wikimedia Commons attributions', lead: 'Real place and destination photos on this website come from Wikimedia Commons under public domain, CC BY, or CC BY-SA licences. Images marked "Representative image" on cards are generated visuals.' }) %>
+<section class="section">
+  <div class="container">
+    <div class="credits-grid">
+      <% credits.forEach(c => { %>
+      <article class="credit-card">
+        <div class="credit-thumb"><img src="<%= c.image %>" alt="<%= c.usedOn %>" style="object-position:<%= c.crop || 'center center' %>" loading="lazy"></div>
+        <div class="credit-body">
+          <h3><%= c.usedOn %></h3>
+          <dl class="credit-meta">
+            <div><dt>File</dt><dd><%= c.title %></dd></div>
+            <div><dt>Author</dt><dd><%= c.author || 'Wikimedia Commons contributor' %></dd></div>
+            <div><dt>Licence</dt><dd><a href="<%= c.licenseUrl %>" target="_blank" rel="noopener"><%= c.license %></a></dd></div>
+            <div><dt>Source</dt><dd><a href="<%= c.sourceUrl %>" target="_blank" rel="noopener">Wikimedia Commons ↗</a></dd></div>
+          </dl>
+        </div>
+      </article>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<%- include('../partials/footer') %>

@@ -1,0 +1,31 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/page-hero', { heading: 'Gallery', kicker: 'KNR Travels and Cab Service', lead: 'Photos of KNR Travels vehicles, branding and trips from Srisailam Project.' }) %>
+<section class="section">
+  <div class="container">
+    <% if (photos.length) { %>
+      <% if (cats.length > 1) { %>
+      <div class="filters" role="toolbar" aria-label="Filter gallery photos">
+        <button class="fchip<%= !current ? ' on' : '' %>" data-filter="">All photos</button>
+        <% cats.forEach(c => { %><button class="fchip<%= current === c ? ' on' : '' %>" data-filter="<%= c %>"><%= c %></button><% }) %>
+      </div>
+      <% } %>
+      <div class="masonry" data-filter-list>
+        <% photos.forEach(g => { %>
+        <a href="<%= g.image %>" class="reveal" data-cat="<%= g.category || '' %>" data-lightbox="<%= g.image %>" data-group="gal" data-alt="<%= g.caption %>"><img src="<%= g.image %>" alt="<%= g.caption || s.business_name + ' photo' %>" loading="lazy"><% if (g.caption) { %><span><%= g.caption %></span><% } %></a>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <div class="empty-panel">
+        <span class="ci"><%- icon('camera') %></span>
+        <h2>Photos coming soon</h2>
+        <p>We are updating our photo gallery. Meanwhile, call or WhatsApp us to check cab availability for your Srisailam trip.</p>
+        <div class="actions center">
+          <a href="/book#form" class="btn btn-forest">Book a cab</a>
+          <a href="<%= wa('Hi ' + s.business_name + ', I would like to book a cab.') %>" target="_blank" rel="noopener" class="btn btn-wa"><%- icon('whatsapp') %> WhatsApp us</a>
+        </div>
+      </div>
+    <% } %>
+  </div>
+</section>
+<%- include('../partials/footer') %>

@@ -1,0 +1,228 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <div class="loc-pill"><%- icon('pin') %> Near Bus Stand · Srisailam Project</div>
+      <% const ht = s.hero_title.split('.').filter(x => x.trim()); %>
+      <h1><% if (ht.length > 1) { %><%= ht[0].trim() %>.<span class="script"><%= ht.slice(1).join('.').trim() %></span><% } else { %><%= s.hero_title %><% } %></h1>
+      <p class="lead"><%= s.hero_subtitle %></p>
+      <div class="actions">
+        <a href="tel:<%= tel(s.phone) %>" class="btn btn-forest"><%- icon('phone') %> Call <%= s.phone %></a>
+        <a href="<%= wa('Hi ' + s.business_name + ', I would like to book a cab from Srisailam.') %>" target="_blank" rel="noopener" class="btn btn-wa"><%- icon('whatsapp') %> WhatsApp</a>
+        <a href="/book#form" class="btn btn-sun">Book a cab <%- icon('arrow') %></a>
+      </div>
+      <ul class="hero-points">
+        <li><%- icon('temple') %> Local darshan &amp; sightseeing</li>
+        <li><%- icon('road') %> Outstation one-way &amp; round trips</li>
+        <li><%- icon('plane') %> Hyderabad &amp; Markapur Road transfers</li>
+      </ul>
+    </div>
+    <% if (s.hero_image && (s.hero_image2 || s.hero_image3)) { %>
+    <div class="hero-photos" aria-hidden="true">
+      <figure class="hp1"><img src="<%= s.hero_image %>" alt=""></figure>
+      <% if (s.hero_image2) { %><figure class="hp2"><img src="<%= s.hero_image2 %>" alt=""></figure><% } %>
+      <% if (s.hero_image3) { %><figure class="hp3"><img src="<%= s.hero_image3 %>" alt=""></figure><% } %>
+    </div>
+    <% } else { %>
+    <div class="hero-art">
+      <% if (s.hero_image) { %><div class="hero-art-frame"><img src="<%= s.hero_image %>" alt="<%= isGen(s.hero_image) ? 'Representative image: white cab on a forest ghat road in the Nallamala hills' : s.business_name %>"></div><% } %>
+      <div class="hero-art-bar">
+        <div><b><%= s.business_name %></b><span>Srisailam Project · AP 518101</span></div>
+        <span class="pill-saf"><%= isGen(s.hero_image) ? 'Representative image' : 'Near Bus Stand · Srisailam' %></span>
+      </div>
+    </div>
+    <% } %>
+  </div>
+</section>
+
+<section class="planner-wrap">
+  <div class="container">
+    <form class="planner" method="post" action="/book" id="quick">
+      <div class="planner-head"><h2>Quick cab quote</h2><p>Share your date and plan — we will call back to confirm availability and fare.</p></div>
+      <input type="hidden" name="kind" value="booking">
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="pgrid">
+        <div class="wide"><label for="q-tour">Trip or tour package</label>
+          <select id="q-tour" name="tour_pref"><option value="">Custom trip from Srisailam</option><% allTours.forEach(t => { %><option><%= t.title %></option><% }) %></select></div>
+        <div><label for="q-date">Travel date *</label><input id="q-date" name="travel_date" type="date" required min="<%= today %>"></div>
+        <div><label for="q-pax">Travellers</label><input id="q-pax" name="passengers" type="number" min="1" max="999" inputmode="numeric" placeholder="e.g. 4"></div>
+        <div><label for="q-name">Your name *</label><input id="q-name" name="name" required maxlength="100" autocomplete="name"></div>
+        <div><label for="q-phone">Mobile *</label><input id="q-phone" name="phone" required inputmode="tel" maxlength="20" autocomplete="tel" placeholder="10-digit number"></div>
+        <div class="go"><button class="btn btn-sun block" type="submit">Request quote</button></div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="section forest" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><div class="kicker light">Cab &amp; travel services</div><h2>What we arrange from Srisailam</h2></div>
+      <p>Local temple sightseeing, outstation cabs, airport drops and station pickups — call or WhatsApp to check availability.</p>
+    </div>
+    <div class="svc-grid">
+      <% services.forEach(sv => { %>
+      <a class="svc reveal" href="/services/<%= sv.slug %>">
+        <span class="si"><%- icon(sv.icon) %></span>
+        <h3><%= sv.title %></h3>
+        <p><%= sv.summary %></p>
+        <span class="more">View details →</span>
+      </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<% if (tours.length) { %>
+<section class="section" id="tours">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><div class="kicker">Tour packages</div><h2>Popular trips starting from Srisailam</h2></div>
+      <a href="/tours" class="link">See all tour packages <%- icon('arrow') %></a>
+    </div>
+    <div class="tgrid"><% tours.forEach(t => { %><%- include('../partials/tour-card', { t }) %><% }) %></div>
+  </div>
+</section>
+<% } %>
+
+<% if (vehicles.length) { %>
+<section class="section tint" id="fleet">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><div class="kicker">Cab categories</div><h2>Choose a cab category</h2></div>
+      <a href="/fleet" class="link">View all categories <%- icon('arrow') %></a>
+    </div>
+    <div class="vgrid"><% vehicles.forEach(v => { %><%- include('../partials/vehicle-card', { v }) %><% }) %></div>
+  </div>
+</section>
+<% } %>
+
+<% if (places.length) { %>
+<section class="section explore-band">
+  <div class="container explore-grid">
+    <div class="explore-intro reveal">
+      <div class="kicker">Explore Srisailam</div>
+      <h2>Temples, viewpoints &amp; forest shrines, <span class="script">around Srisailam</span></h2>
+      <p>From Sri Mallikarjuna &amp; Bhramaramba Temple to Sikharam, Pathala Ganga, Srisailam Dam, Phaladhara Panchadhara and Akkamahadevi Caves — see the local spots covered on our sightseeing trips.</p>
+      <a href="/explore-srisailam" class="btn btn-forest">Explore all places <%- icon('arrow') %></a>
+    </div>
+    <div class="pgrid-mini">
+      <% places.forEach((p, i) => { %><%- include('../partials/place-card', { p, n: i + 1, full: false }) %><% }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<section class="section sky">
+  <div class="container">
+    <div class="section-head center reveal"><div><div class="kicker">How booking works</div><h2>Plan your Srisailam trip in four steps</h2></div></div>
+    <ol class="journey">
+      <li class="reveal"><span class="jn">1</span><h3>Share your dates</h3><p>Call, WhatsApp or send the booking form with your pickup point and places.</p></li>
+      <li class="reveal"><span class="jn">2</span><h3>Confirm timing &amp; fare</h3><p>We check cab availability, advise on ghat road hours and share the fare.</p></li>
+      <li class="reveal"><span class="jn">3</span><h3>Confirm your cab</h3><p>Once agreed, we share cab and driver details ahead of your pickup.</p></li>
+      <li class="reveal"><span class="jn">4</span><h3>Travel comfortably</h3><p>Pickup from Srisailam Bus Stand, your lodge or station for a smooth journey.</p></li>
+    </ol>
+    <div class="why-grid" style="margin-top:44px">
+      <div class="reveal"><span class="wi"><%- icon('pin') %></span><b>Srisailam-based</b><small>Located near the Bus Stand in Srisailam Project for quick local pickups.</small></div>
+      <div class="reveal"><span class="wi"><%- icon('temple') %></span><b>Darshan-friendly</b><small>Local sightseeing paced around your temple darshan and ropeway schedule.</small></div>
+      <div class="reveal"><span class="wi"><%- icon('clock') %></span><b>Ghat road guidance</b><small>Help planning departure times around Nallamala forest night restrictions.</small></div>
+      <div class="reveal"><span class="wi"><%- icon('tag') %></span><b>Clear fare quotes</b><small>Call or WhatsApp before you travel so the fare is agreed up front.</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split">
+    <div class="about-card reveal">
+      <% const homeAboutPhoto = gallery[0] || null; %>
+      <% if (homeAboutPhoto) { %>
+        <div class="about-card-art portrait"><img src="<%= homeAboutPhoto.image %>" alt="<%= homeAboutPhoto.caption || s.business_name %>" loading="lazy"></div>
+      <% } else if (s.hero_image) { %>
+        <div class="about-card-art"><img src="<%= s.hero_image %>" alt="<%= isGen(s.hero_image) ? 'Representative image: forest ghat road in the Nallamala hills' : s.business_name %>" loading="lazy"></div>
+      <% } %>
+      <div class="about-card-meta">
+        <div><small>Location</small><b>Near Bus Stand, Srisailam Project</b></div>
+        <div><small>Booking line</small><b><%= s.phone %></b></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="kicker">About KNR</div>
+      <h2><%= s.about_title %></h2>
+      <p class="lead"><%= lines(s.about_text)[0] %></p>
+      <ul class="checks">
+        <li>Local sightseeing cabs</li><li>Temple darshan tours</li>
+        <li>One-way &amp; round-trip cabs</li><li>Hyderabad airport &amp; city drops</li>
+        <li>Markapur Road station transfers</li><li>Call or WhatsApp quotes</li>
+      </ul>
+      <div class="actions"><a href="/about" class="btn btn-line">About us</a><a href="<%= mapsUrl %>" target="_blank" rel="noopener" class="btn btn-text"><%- icon('pin') %> Get directions</a></div>
+    </div>
+  </div>
+</section>
+
+<% if (gallery.length) { %>
+<section class="section tint">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><div class="kicker">Gallery</div><h2>Photos from our trips</h2></div>
+      <a href="/gallery" class="link">Open gallery <%- icon('arrow') %></a>
+    </div>
+    <div class="mosaic">
+      <% gallery.forEach((g, i) => { %>
+      <a href="<%= g.image %>" class="m<%= i + 1 %> reveal" data-lightbox="<%= g.image %>" data-group="home" data-alt="<%= g.caption %>"><img src="<%= g.image %>" alt="<%= g.caption || s.business_name + ' photo' %>" loading="lazy"><% if (g.caption) { %><span><%= g.caption %></span><% } %></a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<% if (reviews.length) { %>
+<section class="section tint" id="reviews">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><div class="kicker">Reviews</div><h2>Feedback from our travellers</h2></div>
+      <% if (s.google_rating) { %><div class="gscore"><b><%= s.google_rating %></b><span class="stars">★★★★★</span><small><%= s.google_reviews ? s.google_reviews + ' Google reviews' : 'Google rating' %></small></div><% } %>
+    </div>
+    <%- include('../partials/reviews', { list: reviews.slice(0, 4) }) %>
+  </div>
+</section>
+<% } %>
+
+<section class="cta-band">
+  <div class="container cta-inner">
+    <div><h2>Need a cab in Srisailam?</h2><p>Call or WhatsApp us with your dates and route — we will confirm availability and share the fare.</p></div>
+    <div class="actions">
+      <a href="tel:<%= tel(s.phone) %>" class="btn btn-forest"><%- icon('phone') %> <%= s.phone %></a>
+      <a href="<%= wa('Hi ' + s.business_name + ', I would like to book a cab.') %>" target="_blank" rel="noopener" class="btn btn-wa"><%- icon('whatsapp') %> WhatsApp</a>
+      <a href="/book#form" class="btn btn-sun">Book online</a>
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json"><%- JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'TravelAgency',
+  name: s.business_name,
+  description: s.hero_subtitle,
+  slogan: s.slogan,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Near Bus Stand, Srisailam Project',
+    addressLocality: 'Srisailam Project',
+    addressRegion: 'Andhra Pradesh',
+    postalCode: '518101',
+    addressCountry: 'IN',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 16.0735158,
+    longitude: 78.8734198,
+  },
+  telephone: s.phone,
+  hasMap: s.map_link,
+  areaServed: 'Srisailam, Andhra Pradesh',
+  ...(s.google_rating ? { aggregateRating: { '@type': 'AggregateRating', ratingValue: s.google_rating, reviewCount: s.google_reviews || undefined } } : {}),
+  sameAs: [s.instagram, s.facebook, s.youtube].filter(Boolean),
+}).replace(/</g, '\\u003c') %></script>
+<%- include('../partials/footer') %>

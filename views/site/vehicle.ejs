@@ -1,0 +1,40 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/page-hero', { heading: v.name, crumbs: [['Our Fleet', '/fleet']], kicker: v.type || 'Cab category', lead: v.ideal_for ? 'Ideal for ' + v.ideal_for.charAt(0).toLowerCase() + v.ideal_for.slice(1) + '.' : '' }) %>
+<section class="section">
+  <div class="container detail-grid">
+    <div class="detail-main">
+      <div class="album">
+        <% images.forEach((im, i) => { %>
+        <a href="<%= im %>" class="<%= i === 0 ? 'big' : '' %><%= !isGen(im) ? ' real-fit' : '' %>" <%- isGen(im) ? '' : `data-lightbox="${im}" data-group="v"` %> data-alt="<%= v.name %>"><img src="<%= im %>" alt="<%= v.name %><%= isGen(im) ? ' — representative image' : (i ? ' — photo ' + (i + 1) : '') %>" <%= i ? 'loading=lazy' : '' %>></a>
+        <% }) %>
+      </div>
+      <% if (images.length && images.some(im => isGen(im))) { %>
+      <p class="note" style="margin-top:-10px;margin-bottom:24px">Representative image shown for reference — not KNR's actual vehicle. Actual vehicle depends on availability.</p>
+      <% } %>
+      <% if (v.seats || v.ac || v.models) { %>
+      <div class="facts">
+        <% if (v.seats) { %><div><%- icon('seat') %><small>Seating</small><b><%= v.seats %></b></div><% } %>
+        <% if (v.ac) { %><div><%- icon('snow') %><small>AC</small><b><%= v.ac %></b></div><% } %>
+        <% if (v.models) { %><div><%- icon('bus') %><small>Model</small><b><%= v.models %></b></div><% } %>
+      </div>
+      <% } %>
+      <% if (v.description) { %><div class="prose"><% lines(v.description).forEach(p => { %><p><%= p %></p><% }) %></div><% } %>
+      <% if (lines(v.features).length) { %><h2 class="h-sub">Features</h2><ul class="checks"><% lines(v.features).forEach(f => { %><li><%= f %></li><% }) %></ul><% } %>
+    </div>
+    <aside class="side-card">
+      <div class="price"><small>Fare</small><b><%= v.rate_km || 'Call for fare' %></b><span><%= v.rate_day || 'Call to check availability for your dates' %></span></div>
+      <a href="/book?vehicle=<%= v.slug %>#form" class="btn btn-sun block">Request this category</a>
+      <a href="<%= wa('Hi ' + s.business_name + ', I would like to check availability and fare for ' + v.name + '.') %>" target="_blank" rel="noopener" class="btn btn-wa block"><%- icon('whatsapp') %> Ask on WhatsApp</a>
+      <a href="tel:<%= tel(s.phone) %>" class="btn btn-line block"><%- icon('phone') %> <%= s.phone %></a>
+      <ul class="mini-checks"><li>Call to check availability</li><li>Srisailam local &amp; outstation trips</li><li>Clear fare quote before travel</li></ul>
+    </aside>
+  </div>
+</section>
+<% if (others.length) { %>
+<section class="section tint"><div class="container">
+  <div class="section-head"><div><div class="kicker">Other categories</div><h2>More cab options</h2></div></div>
+  <div class="vgrid"><% others.forEach(o => { %><%- include('../partials/vehicle-card', { v: o }) %><% }) %></div>
+</div></section>
+<% } %>
+<%- include('../partials/footer') %>

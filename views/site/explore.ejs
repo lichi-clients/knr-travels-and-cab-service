@@ -1,0 +1,23 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/page-hero', { heading: 'Explore Srisailam', kicker: 'Places to visit', lead: 'Sacred temples, forest viewpoints, Krishna river valleys and ancient caves around Srisailam Project. Distances and visit durations below are approximate.' }) %>
+<section class="section">
+  <div class="container">
+    <% if (cats.length > 1) { %>
+    <div class="filters" role="toolbar" aria-label="Filter places">
+      <button class="fchip on" data-filter="">All places</button>
+      <% cats.forEach(c => { %><button class="fchip" data-filter="<%= c %>"><%= c %></button><% }) %>
+    </div>
+    <% } %>
+    <div class="pgrid-full" data-filter-list>
+      <% places.forEach((p, i) => { %><%- include('../partials/place-card', { p, n: i + 1, full: true }) %><% }) %>
+    </div>
+  </div>
+</section>
+<% if (tours.length) { %>
+<section class="section tint"><div class="container">
+  <div class="section-head"><div><div class="kicker">See them by cab</div><h2>Tour packages from Srisailam</h2></div><a href="/tours" class="link">All tours <%- icon('arrow') %></a></div>
+  <div class="tgrid"><% tours.forEach(t => { %><%- include('../partials/tour-card', { t }) %><% }) %></div>
+</div></section>
+<% } %>
+<%- include('../partials/footer') %>

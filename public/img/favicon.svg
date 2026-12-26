@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#11382b"/>
+  <rect x="4" y="52" width="56" height="6" rx="3" fill="#e57b1b"/>
+  <text x="32" y="39" text-anchor="middle" font-family="Outfit,Segoe UI,Arial,sans-serif" font-weight="800" font-size="22" letter-spacing="1" fill="#fbf8f2">KNR</text>
+</svg>
